@@ -1,0 +1,580 @@
+{
+  "count": 50000,
+  "prefix": "race-balance-v242",
+  "policy": "autoChoice",
+  "totals": {
+    "debut": 46049,
+    "centralDebut": 33236,
+    "centralWin": 20208,
+    "open": 4192,
+    "graded": 2736,
+    "centralGraded": 2014,
+    "major": 248,
+    "triple": 2,
+    "injury": 18506,
+    "breeding": 24341,
+    "annual": 9,
+    "legend": 1,
+    "world": 2,
+    "majorFive": 3,
+    "ageTwoCap": 146,
+    "ageThreeCap": 3318,
+    "anyCap": 10030,
+    "over100": 350,
+    "atMax": 0
+  },
+  "rarity": {
+    "R": 29020,
+    "N": 5989,
+    "R+": 12255,
+    "SR": 2488,
+    "SR+": 193,
+    "SSR": 45,
+    "UR": 7,
+    "LR": 1,
+    "WR": 2
+  },
+  "classes": {
+    "0": 41,
+    "1": 2097,
+    "2": 16871,
+    "3": 7600,
+    "4": 2876,
+    "5": 1,
+    "6": 7254,
+    "7": 5871,
+    "8": 3438,
+    "-1": 3951
+  },
+  "ages": {
+    "0": 21,
+    "1": 14,
+    "2": 3933,
+    "3": 402,
+    "4": 182,
+    "5": 210,
+    "6": 16188,
+    "7": 12292,
+    "8": 8543,
+    "9": 4952,
+    "10": 3263
+  },
+  "sire": {
+    "ドレフォン": {
+      "n": 2808,
+      "debut": 2592,
+      "centralWin": 1114,
+      "graded": 173,
+      "major": 17,
+      "meanPeak": 954748,
+      "lateGain": 101713
+    },
+    "コントレイル": {
+      "n": 2801,
+      "debut": 2597,
+      "centralWin": 1277,
+      "graded": 192,
+      "major": 13,
+      "meanPeak": 956767,
+      "lateGain": 98792
+    },
+    "モーリス": {
+      "n": 2863,
+      "debut": 2636,
+      "centralWin": 1062,
+      "graded": 130,
+      "major": 6,
+      "meanPeak": 959461,
+      "lateGain": 117848
+    },
+    "イクイノックス": {
+      "n": 2799,
+      "debut": 2592,
+      "centralWin": 1272,
+      "graded": 191,
+      "major": 15,
+      "meanPeak": 971689,
+      "lateGain": 117313
+    },
+    "ゴールドシップ": {
+      "n": 2775,
+      "debut": 2559,
+      "centralWin": 1026,
+      "graded": 68,
+      "major": 2,
+      "meanPeak": 901691,
+      "lateGain": 110964
+    },
+    "スワーヴリチャード": {
+      "n": 2670,
+      "debut": 2454,
+      "centralWin": 1006,
+      "graded": 111,
+      "major": 11,
+      "meanPeak": 883614,
+      "lateGain": 94198
+    },
+    "サートゥルナーリア": {
+      "n": 2807,
+      "debut": 2573,
+      "centralWin": 1215,
+      "graded": 159,
+      "major": 16,
+      "meanPeak": 922568,
+      "lateGain": 90687
+    },
+    "レイデオロ": {
+      "n": 2768,
+      "debut": 2535,
+      "centralWin": 1004,
+      "graded": 77,
+      "major": 5,
+      "meanPeak": 909570,
+      "lateGain": 111321
+    },
+    "ナダル": {
+      "n": 2703,
+      "debut": 2503,
+      "centralWin": 1225,
+      "graded": 239,
+      "major": 32,
+      "meanPeak": 925523,
+      "lateGain": 94316
+    },
+    "エピファネイア": {
+      "n": 2796,
+      "debut": 2552,
+      "centralWin": 1173,
+      "graded": 136,
+      "major": 14,
+      "meanPeak": 920240,
+      "lateGain": 91611
+    },
+    "リオンディーズ": {
+      "n": 2857,
+      "debut": 2614,
+      "centralWin": 1040,
+      "graded": 135,
+      "major": 7,
+      "meanPeak": 943912,
+      "lateGain": 102778
+    },
+    "ロードカナロア": {
+      "n": 2767,
+      "debut": 2538,
+      "centralWin": 1158,
+      "graded": 174,
+      "major": 16,
+      "meanPeak": 922903,
+      "lateGain": 96344
+    },
+    "オルフェーヴル": {
+      "n": 2734,
+      "debut": 2501,
+      "centralWin": 874,
+      "graded": 87,
+      "major": 7,
+      "meanPeak": 903869,
+      "lateGain": 110213
+    },
+    "ルヴァンスレーヴ": {
+      "n": 2820,
+      "debut": 2572,
+      "centralWin": 1206,
+      "graded": 210,
+      "major": 31,
+      "meanPeak": 944565,
+      "lateGain": 96917
+    },
+    "キタサンブラック": {
+      "n": 2761,
+      "debut": 2582,
+      "centralWin": 1189,
+      "graded": 168,
+      "major": 12,
+      "meanPeak": 958871,
+      "lateGain": 116479
+    },
+    "ホッコータルマエ": {
+      "n": 2760,
+      "debut": 2544,
+      "centralWin": 1111,
+      "graded": 177,
+      "major": 21,
+      "meanPeak": 933220,
+      "lateGain": 114110
+    },
+    "シスキン": {
+      "n": 2660,
+      "debut": 2476,
+      "centralWin": 1118,
+      "graded": 142,
+      "major": 6,
+      "meanPeak": 870728,
+      "lateGain": 87727
+    },
+    "キズナ": {
+      "n": 2851,
+      "debut": 2629,
+      "centralWin": 1138,
+      "graded": 167,
+      "major": 17,
+      "meanPeak": 975107,
+      "lateGain": 100747
+    }
+  },
+  "growth": {
+    "0": {
+      "n": 1801,
+      "debut": 1691,
+      "centralWin": 946,
+      "graded": 110,
+      "major": 12,
+      "meanPeak": 550757,
+      "lateGain": 10177
+    },
+    "1": {
+      "n": 9044,
+      "debut": 8353,
+      "centralWin": 4404,
+      "graded": 529,
+      "major": 65,
+      "meanPeak": 2881947,
+      "lateGain": 161306
+    },
+    "2": {
+      "n": 24243,
+      "debut": 22343,
+      "centralWin": 10058,
+      "graded": 1400,
+      "major": 133,
+      "meanPeak": 8257286,
+      "lateGain": 925143
+    },
+    "3": {
+      "n": 12901,
+      "debut": 11824,
+      "centralWin": 4225,
+      "graded": 614,
+      "major": 33,
+      "meanPeak": 4396832,
+      "lateGain": 649951
+    },
+    "4": {
+      "n": 2011,
+      "debut": 1838,
+      "centralWin": 575,
+      "graded": 83,
+      "major": 5,
+      "meanPeak": 672224,
+      "lateGain": 107501
+    }
+  },
+  "talent": {
+    "1": {
+      "n": 19264,
+      "debut": 17284,
+      "centralWin": 3669,
+      "graded": 7,
+      "major": 0,
+      "meanPeak": 5470424,
+      "lateGain": 689336
+    },
+    "2": {
+      "n": 14725,
+      "debut": 13543,
+      "centralWin": 5959,
+      "graded": 70,
+      "major": 2,
+      "meanPeak": 4861653,
+      "lateGain": 547322
+    },
+    "3": {
+      "n": 9165,
+      "debut": 8618,
+      "centralWin": 5515,
+      "graded": 344,
+      "major": 10,
+      "meanPeak": 3413938,
+      "lateGain": 344269
+    },
+    "4": {
+      "n": 4918,
+      "debut": 4732,
+      "centralWin": 3606,
+      "graded": 1185,
+      "major": 57,
+      "meanPeak": 2094710,
+      "lateGain": 190506
+    },
+    "5": {
+      "n": 1705,
+      "debut": 1655,
+      "centralWin": 1292,
+      "graded": 958,
+      "major": 122,
+      "meanPeak": 804768,
+      "lateGain": 73218
+    },
+    "6": {
+      "n": 223,
+      "debut": 217,
+      "centralWin": 167,
+      "graded": 172,
+      "major": 57,
+      "meanPeak": 113553,
+      "lateGain": 9427
+    }
+  },
+  "sex": {
+    "牡": {
+      "n": 25055,
+      "debut": 23060,
+      "centralWin": 9959,
+      "graded": 1293,
+      "major": 113,
+      "meanPeak": 8399934,
+      "lateGain": 929054
+    },
+    "牝": {
+      "n": 24945,
+      "debut": 22989,
+      "centralWin": 10249,
+      "graded": 1443,
+      "major": 135,
+      "meanPeak": 8359112,
+      "lateGain": 925024
+    }
+  },
+  "events": {
+    "突然の暗転": 5340,
+    "奇跡の復活": 13943,
+    "早期デビューを見送り、秋へ調整": 17451,
+    "ダート適性が判明": 10199,
+    "本格化覚醒": 39027,
+    "本格化RUSH継続": 27025,
+    "初勝利": 30774,
+    "本格化RUSH終了": 35125,
+    "怪物の片鱗": 10687,
+    "衰え": 35525,
+    "芝適性が判明": 35786,
+    "蹄の不安": 3796,
+    "筋肉疲労": 5406,
+    "デビューに向けて調整中": 4182,
+    "未出走で引退": 3716,
+    "気性改善": 11216,
+    "ソエ": 4435,
+    "脚部不安で引退": 886,
+    "隠れ特性が判明「道悪巧者」": 764,
+    "隠れ特性が判明「直線一閃」": 616,
+    "喉鳴り": 2127,
+    "調教一変": 2480,
+    "隠れ特性が判明「短距離の加速」": 232,
+    "隠れ特性が判明「好発の勘」": 421,
+    "隠れ特性が判明「長距離の余力」": 184,
+    "隠れ特性が判明「二枚腰」": 1388,
+    "隠れ特性が判明「砂をかぶっても平気」": 624,
+    "隠れ特性が判明「中距離の機動力」": 939,
+    "良血開花": 1704,
+    "隠れ特性が判明「砂の持久力」": 956,
+    "海外遠征 · 凱旋門賞": 75,
+    "海外遠征 · ドバイシーマクラシック": 77,
+    "フリーズ覚醒": 73,
+    "隠れ特性が判明「砂マイルの切れ」": 345,
+    "海外遠征 · ドバイワールドカップ": 61,
+    "海外遠征 · BCクラシック": 57,
+    "休養明けに地方登録": 7
+  },
+  "periods": {
+    "当歳": {
+      "n": 50000,
+      "sum": 5047853,
+      "squared": 569186797,
+      "min": 18,
+      "max": 263
+    },
+    "1歳": {
+      "n": 49979,
+      "sum": 6063942,
+      "squared": 807064106,
+      "min": 38,
+      "max": 307
+    },
+    "入厩": {
+      "n": 49965,
+      "sum": 7138594,
+      "squared": 1106969740,
+      "min": 52,
+      "max": 387
+    },
+    "2歳夏": {
+      "n": 49938,
+      "sum": 8286812,
+      "squared": 1482047052,
+      "min": 60,
+      "max": 439
+    },
+    "2歳秋": {
+      "n": 49879,
+      "sum": 9506003,
+      "squared": 1940933621,
+      "min": 76,
+      "max": 450
+    },
+    "2歳冬": {
+      "n": 46162,
+      "sum": 10048847,
+      "squared": 2330574203,
+      "min": 91,
+      "max": 483
+    },
+    "3歳春": {
+      "n": 46032,
+      "sum": 11266404,
+      "squared": 2919390476,
+      "min": 106,
+      "max": 513
+    },
+    "3歳夏": {
+      "n": 45917,
+      "sum": 12457159,
+      "squared": 3555494573,
+      "min": 117,
+      "max": 546
+    },
+    "3歳秋": {
+      "n": 45794,
+      "sum": 13641770,
+      "squared": 4246715836,
+      "min": 117,
+      "max": 575
+    },
+    "4歳": {
+      "n": 45630,
+      "sum": 14636866,
+      "squared": 4878578690,
+      "min": 115,
+      "max": 583
+    },
+    "5歳": {
+      "n": 45448,
+      "sum": 15395295,
+      "squared": 5397851681,
+      "min": 105,
+      "max": 594
+    },
+    "6歳以降": {
+      "n": 45238,
+      "sum": 15292502,
+      "squared": 5368699644,
+      "min": 80,
+      "max": 605
+    }
+  },
+  "examples": {
+    "debut": "race-balance-v242-0",
+    "centralDebut": "race-balance-v242-0",
+    "centralWin": "race-balance-v242-0",
+    "injury": "race-balance-v242-0",
+    "anyCap": "race-balance-v242-0",
+    "breeding": "race-balance-v242-1",
+    "ageThreeCap": "race-balance-v242-1",
+    "open": "race-balance-v242-13",
+    "graded": "race-balance-v242-32",
+    "centralGraded": "race-balance-v242-62",
+    "over100": "race-balance-v242-62",
+    "major": "race-balance-v242-112",
+    "ageTwoCap": "race-balance-v242-283",
+    "annual": "race-balance-v242-4706",
+    "triple": "race-balance-v242-5283",
+    "legend": "race-balance-v242-5283",
+    "majorFive": "race-balance-v242-5283",
+    "world": "race-balance-v242-7911"
+  },
+  "international": {
+    "arc": {
+      "starts": 75,
+      "wins": 0
+    },
+    "dubai-sheema": {
+      "starts": 77,
+      "wins": 1
+    },
+    "dubai-wc": {
+      "starts": 61,
+      "wins": 0
+    },
+    "bc-classic": {
+      "starts": 57,
+      "wins": 1
+    }
+  },
+  "slotColors": {
+    "灰": {
+      "draws": 288457,
+      "grew": 0
+    },
+    "白": {
+      "draws": 1160460,
+      "grew": 1065577
+    },
+    "青": {
+      "draws": 954852,
+      "grew": 937187
+    },
+    "緑": {
+      "draws": 541466,
+      "grew": 537403
+    },
+    "赤": {
+      "draws": 289020,
+      "grew": 287263
+    },
+    "金": {
+      "draws": 148211,
+      "grew": 147260
+    },
+    "虹": {
+      "draws": 37426,
+      "grew": 37090
+    }
+  },
+  "majorPlacings": [
+    334,
+    394,
+    497,
+    512,
+    657,
+    712,
+    849,
+    908,
+    1024,
+    1152,
+    1201,
+    1345,
+    1487,
+    1600,
+    1647,
+    1888,
+    1895,
+    1885
+  ],
+  "majorProgram": {
+    "juvenile": {
+      "starts": 1604,
+      "wins": 54
+    },
+    "classics": {
+      "starts": 3581,
+      "wins": 85
+    },
+    "open": {
+      "starts": 14532,
+      "wins": 193
+    },
+    "overseas": {
+      "starts": 270,
+      "wins": 2
+    }
+  }
+}

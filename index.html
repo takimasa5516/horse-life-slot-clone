@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1110">
+<title>競走馬人生スロット</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./main.js"></script>
+<meta name="online-ranking" content="enabled">
+</head>
+<body>
+<div id="coachCutin" aria-hidden="true"></div>
+<div id="slotBurst" aria-hidden="true"></div>
+<div id="impactFrame" aria-hidden="true"></div>
+<div id="showdown" class="showdown" hidden></div>
+<div id="confetti" aria-hidden="true" hidden></div>
+<button id="skip" type="button" class="secondary" hidden>演出をスキップ</button>
+<div class="shell">
+<header class="topbar">
+  <a class="brand" href="./" aria-label="競走馬人生スロットのホーム"><span class="brand-icon" aria-hidden="true">♞</span><b>競走馬人生スロット</b></a>
+  <div class="top-actions"><button type="button" id="collectionBtn">図鑑</button><button type="button" id="settingsBtn" aria-label="設定">⚙</button></div>
+</header>
+<main id="main">
+<section id="home" class="view home">
+  <div class="hero">
+    <div class="hero-copy">
+      <h1>競走馬人生<br><em>スロット</em></h1>
+      <p>12マスで育て、レースを勝ち抜く。</p>
+    </div>
+  </div>
+  <form id="startForm" class="entry panel">
+    <div class="entry-heading"><h2>新しい馬生</h2><p id="marketFunds" aria-live="polite"></p></div>
+    <div class="pairing-fields">
+      <div class="parent-picker">
+        <div class="sire-field">
+          <span id="sireLabel">父馬</span>
+          <button id="sireTrigger" type="button" class="parent-select" aria-haspopup="dialog" aria-controls="sirePicker"
+            aria-labelledby="sireLabel sireSelection" aria-describedby="sireAptitude sirePedigree">
+            <span id="sireSelection">おまかせ</span>
+          </button>
+          <input type="hidden" name="sire">
+        </div>
+        <p class="parent-aptitude" id="sireAptitude" aria-live="polite"></p>
+        <p class="parent-pedigree" id="sirePedigree" hidden></p>
+      </div>
+      <div class="parent-picker">
+        <label>母馬<select name="dam" aria-describedby="damAptitude damSetting"></select></label>
+        <p class="parent-aptitude" id="damAptitude" aria-live="polite"></p>
+        <p class="parent-setting" id="damSetting" aria-live="polite" hidden></p>
+      </div>
+    </div>
+    <p id="pairingCost" class="pairing-cost" aria-live="polite"></p>
+    <p id="pairingWarning" class="pairing-warning" aria-live="polite" hidden>危険なインブリードです</p>
+    <label class="talent-setting-field">設定操作（素質）
+      <select id="talentSettingSelect" name="talentSetting">
+        <option value="auto">通常抽選（血統・運任せ）</option>
+        <option value="56">設定5・6固定（各50%）</option>
+        <option value="56r">設定5・6固定（元比率 9:1）</option>
+        <option value="6">設定6固定（超良血馬）</option>
+        <option value="5">設定5固定（特選良血馬）</option>
+        <option value="4">設定4固定（良血馬）</option>
+        <option value="3">設定3固定（好血統馬）</option>
+        <option value="2">設定2固定（堅実血統馬）</option>
+        <option value="1">設定1固定（伸びしろの原石）</option>
+      </select>
+    </label>
+    <div class="entry-actions">
+      <button id="startRun" type="submit" class="primary">馬生をはじめる</button>
+      <button type="button" id="resume" class="secondary" hidden>保存した馬生を続ける</button>
+    </div>
+    <nav class="home-links" aria-label="プレイの参考情報">
+      <a href="./ranking.html">ランキング</a><a href="./guide.html#probabilities">確率・出典</a><a href="./guide.html">攻略本</a>
+    </nav>
+    <details class="home-options" id="pairingOptions">
+      <summary>配合の詳細・牧場</summary>
+      <div class="home-options-body">
+        <p id="sireNote" class="muted sire-note"></p>
+        <div id="crossNote" class="cross-note" aria-live="polite" hidden></div>
+        <div id="damPreview" class="dam-preview" hidden><canvas id="damPortrait" width="120" height="120"></canvas>
+          <div><span id="damTalent"></span><button id="damDetails" type="button" class="secondary">母馬の戦績・血統</button></div>
+        </div>
+        <label class="check"><input type="checkbox" name="historic">歴代種牡馬を含める</label>
+        <button type="button" id="mareBook" class="secondary" hidden>繁殖牝馬を整理</button>
+        <section class="transport-jet" aria-labelledby="jetTitle">
+          <div><h3 id="jetTitle">輸送用ジェット</h3><p id="jetStatus"></p></div>
+          <button type="button" id="buyJet" class="secondary" aria-describedby="jetStatus">購入する</button>
+        </section>
+      </div>
+    </details>
+    <details class="home-options" id="trainingOptions">
+      <summary>馬名・育成オプション</summary>
+      <div class="home-options-body">
+        <label>馬名<input name="horseName" maxlength="9" placeholder="9文字まで・空欄で自動命名"></label>
+        <details class="crown-options" id="crownOptions">
+          <summary>自動命名の冠名 <small id="crownStatus"></small></summary>
+          <div class="crown-fields">
+            <label>冠名<input name="crownText" maxlength="8" placeholder="例：ミスト" aria-describedby="crownHint"></label>
+            <label>つける位置<select name="crownPosition"><option value="prefix">名前の頭</option><option value="suffix">名前の末尾</option></select></label>
+          </div>
+          <p id="crownHint" class="muted">馬名を空欄にすると、冠名込みで9文字以内に自動命名します。</p>
+        </details>
+        <label>育成・ケア<select name="care" aria-describedby="careNote"></select></label>
+        <label>ランキング公開名（任意）<input name="rankNickname" maxlength="16" placeholder="空欄で匿名"></label>
+        <label class="check"><input type="checkbox" name="rankEnabled" checked>共通ランキングに参加</label>
+        <p class="muted">参加した馬の馬名・血統・戦績は公開されます。</p>
+        <p id="careNote" class="muted"></p>
+      </div>
+    </details>
+  </form>
+  <p class="footnote">架空の競走馬・牧場・厩舎が登場するシミュレーションです。</p>
+</section>
+
+<section id="play" class="view" hidden>
+  <div id="timeline" class="timeline" aria-label="進行状況"></div>
+  <div class="horse-head">
+    <canvas id="horsePortrait" class="horse-portrait" width="160" height="160"></canvas><div><p id="horseMeta" class="muted"></p><h1 id="horseTitle"></h1></div>
+    <button id="profileBtn" class="secondary">馬情報</button>
+  </div>
+  <section id="latestRace" class="latest-race" aria-label="最新レース結果" hidden>
+    <button id="latestRaceDetail" class="latest-race-summary" type="button" aria-haspopup="dialog">
+      <span class="latest-race-text"><small id="latestRaceCaption"></small><b id="latestRaceName"></b></span>
+      <b id="latestRacePlacing" class="placing"></b>
+    </button>
+    <button id="latestRaceList" class="latest-race-list" type="button" aria-haspopup="dialog" hidden></button>
+  </section>
+  <div class="stagebar"><b id="period"></b><span id="status"></span><output id="comboLamp" class="combo-lamp" hidden></output></div>
+  <div id="cabinet" class="cabinet">
+    <p id="rushReadout" class="rush-readout" hidden></p>
+    <canvas id="slotSilhouette" class="slot-silhouette" width="160" height="160" aria-hidden="true" hidden></canvas>
+    <div id="reels" class="reels"></div>
+    <div id="reachBanner" class="reach-banner" aria-hidden="true" hidden></div>
+    <div id="cutin" aria-hidden="true"></div>
+  </div>
+  <div class="console">
+    <div class="live-rank"><span>現在の能力順位 <small>同じ育成段階の推定</small></span><b id="abilityRank">—</b><small> / 8,000頭</small></div>
+    <button id="spin" type="button" class="primary">回す</button>
+  </div>
+  <div class="meter-row"><div><small>総合能力</small><b id="total"></b><small id="totalLimit"></small><output id="turnGain" hidden></output></div><div><small>馬体</small><b id="health"></b></div><div><small>獲得賞金</small><b id="money"></b></div></div>
+  <div id="turnReport" class="turn-report" role="status"></div>
+</section>
+
+<section id="final" class="view" hidden>
+  <div class="finish-dock">
+    <section id="mareDecision" class="mare-decision" aria-labelledby="mareDecisionTitle" hidden></section>
+    <div class="return-actions">
+      <button id="again" class="primary">新しい馬生を始める</button>
+      <button id="nextGeneration" class="secondary" hidden>血統を継ぐ産駒で始める</button>
+    </div>
+  </div>
+  <div class="result-actions"><button id="share" type="button" class="primary">Xに投稿</button><button id="png" type="button" class="secondary">結果カードを保存</button></div>
+  <p id="rankingResult" class="ranking-result muted" aria-live="polite" hidden></p>
+  <article class="result-card" id="resultCard"></article>
+  <div id="breeding" class="panel"></div>
+  <div id="marketResult" class="panel" hidden></div>
+  <details class="panel career-panel"><summary>勝利・重賞入着・GⅠ級全着順</summary><div id="careerLog"></div></details>
+</section>
+</main>
+<footer class="footer"><a href="./guide.html">攻略本</a><a href="./guide.html#probabilities">確率・出典</a><span>Ver. 2.46</span></footer>
+</div>
+
+<dialog id="sirePicker" aria-labelledby="sirePickerTitle">
+  <div class="dialog-head"><h2 id="sirePickerTitle">父馬を選ぶ</h2><button type="button" class="close" aria-label="閉じる" data-close="sirePicker" autofocus>×</button></div>
+  <nav id="sirePickerGroups" class="sire-picker-groups" aria-label="種牡馬の区分へ移動"></nav>
+  <button id="sireRandom" type="button" class="secondary sire-random" data-sire-choice="">おまかせ</button>
+  <div id="sireList" class="sire-list"></div>
+</dialog>
+<dialog id="choice"><div class="dialog-head"><h2 id="choiceTitle"></h2></div><div id="choiceOptions" class="choices"></div></dialog>
+<dialog id="info"><div class="dialog-head"><h2 id="infoTitle"></h2><button class="close" aria-label="閉じる" data-close="info">×</button></div><div id="infoBody"></div></dialog>
+<dialog id="resultShare" aria-labelledby="resultShareTitle">
+  <div class="dialog-head"><h2 id="resultShareTitle">結果をXに投稿</h2><button type="button" class="close" aria-label="閉じる" data-close="resultShare" autofocus>×</button></div>
+  <label for="shareText">投稿本文</label>
+  <textarea id="shareText" rows="8" readonly></textarea>
+  <button id="shareNative" type="button" class="primary" hidden>画像と本文を共有</button>
+  <div class="share-actions">
+    <button id="shareSave" type="button" class="secondary">画像を保存</button>
+    <a id="shareX" class="secondary" target="_blank" rel="noopener noreferrer">Xで投稿を作成</a>
+  </div>
+  <p class="share-help">「Xで投稿を作成」で本文が入ります。保存した画像をXで添付してください。</p>
+  <button id="shareCopy" type="button" class="secondary">本文をコピー</button>
+  <p id="shareStatus" class="share-help" role="status"></p>
+</dialog>
+<dialog id="settings"><div class="dialog-head"><h2>設定</h2><button class="close" aria-label="閉じる" data-close="settings">×</button></div>
+<form id="settingsForm" class="setting-list">
+  <label>音量 <output id="volumeLevel"></output><input name="volume" type="range" min="0" max="1" step=".05"></label>
+  <label class="check"><input name="mute" type="checkbox">消音</label>
+  <label class="check"><input name="vibration" type="checkbox">振動</label>
+  <label class="check"><input name="reduced" type="checkbox">演出を軽減</label>
+  <label>演出モード<select name="mode"><option value="normal">通常（まとめて停止）</option><option value="full">フル演出（1個ずつ停止）</option><option value="fast">高速</option></select></label>
+  <label>設定操作（素質）<select name="talentSetting"><option value="auto">通常抽選</option><option value="56">設定5・6（各50%）</option><option value="56r">設定5・6（元比率 9:1）</option><option value="6">設定6（超良血馬）</option><option value="5">設定5（特選良血馬）</option><option value="4">設定4（良血馬）</option><option value="3">設定3（好血統馬）</option><option value="2">設定2（堅実血統馬）</option><option value="1">設定1（伸びしろの原石）</option></select></label>
+  <label>効果音 <output id="sfxLevel"></output><input name="sfx" type="range" min="0" max="1" step=".05"></label>
+  <label>BGM <output id="musicLevel"></output><input name="music" type="range" min="0" max="1" step=".05"></label>
+  <button type="button" class="secondary" id="audioPreview">虹リーチの音を試聴</button>
+  <button type="button" class="secondary" id="debugBtn">開発者メニュー</button>
+</form></dialog>
+<dialog id="debug"><div class="dialog-head"><h2>開発者メニュー</h2><button class="close" aria-label="閉じる" data-close="debug">×</button></div>
+<form id="debugForm" class="setting-list">
+  <p class="muted">このメニューで開始した馬生の結果は、通常の図鑑に集計されません。</p>
+  <label>シード<input name="seed" placeholder="空欄で自動生成"></label>
+  <label>素質<select name="talent"></select></label><label>成長型<select name="growth"></select></label>
+  
+    <label>父馬<select name="sire"></select></label>
+  <label class="check"><input type="checkbox" name="breed">繁殖入りを確認</label>
+  <label class="check"><input type="checkbox" name="fast">高速プレイ</label>
+  <button type="submit" class="primary">デバッグ馬生を開始</button>
+</form>
+<div class="setting-list debug-active" id="debugActive" hidden>
+  <label>次の色<select id="forceColor"></select></label>
+  <label>次のイベント<select id="forceEvent"><option value="">通常抽選</option><option value="rush">本格化覚醒</option><option value="awaken">覚醒RUSH</option><option value="limit-break">限界突破</option><option value="freeze">フリーズ覚醒</option><option value="rainbow-revival">虹の復活</option><option value="injury">重大な故障</option></select></label>
+  <label>見本の称号<select id="titleDemo"><option>世界最強馬</option><option>無敗の三冠馬</option><option>砂上の三冠王</option><option>砂の帝王</option><option>時代を駆けた伝説</option><option>稼ぎ続けた鉄蹄</option><option>自在の重賞馬</option></select></label>
+  <label>見本の星の数<select id="starDemo"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label>
+  <label>勝利演出の格<select id="winDemoGrade"><option value="8">GⅠ級</option><option value="7">GⅡ・GⅢ級</option><option value="5">オープン・L</option><option value="0">新馬・条件戦</option></select></label>
+  <div class="top-actions"><button id="previewMajor" class="secondary">勝利演出を再生</button><button id="previewTitle" class="secondary">称号演出</button></div>
+  <fieldset class="setting-list"><legend>スロット演出テスト（記録なし）</legend>
+    <label>演出<select id="slotDemoTier"><option value="1">1 · 通常</option><option value="2">2 · 好結果</option><option value="4">赤3回 · 調教助手</option><option value="5">金 · 騎手</option><option value="6">虹 · 調教師</option><option value="full-awakening">全覚醒</option><option value="mixed">混合 · 赤 / 金 / 虹×2</option><option value="revive">虹復活</option><option value="stretch">最後の直線</option><option value="rush-entry">本格化RUSH突入</option><option value="rush-keep">本格化RUSH継続</option><option value="awaken-entry">覚醒RUSH突入</option><option value="awaken-keep">覚醒RUSH継続</option><option value="limit-break">限界突破</option></select></label>
+    <label>確認する要素<select id="slotDemoPart"><option value="all">全体</option><option value="reels">リール</option><option value="effects">エフェクト</option><option value="sound">音</option><option value="vibration">振動</option><option value="result">結果表示</option></select></label>
+    <button type="button" class="secondary" id="previewSlot">演出を再生</button>
+  </fieldset>
+  <pre id="debugValues"></pre>
+</div>
+<div class="setting-list">
+  <label>シード探索<select id="seedGoal"><option value="major">GⅠ勝利</option><option value="triple">三冠</option><option value="legend">歴史的名馬</option><option value="revived">故障から復帰</option></select></label>
+  <button id="findSeed" class="secondary">探索する</button><output id="seedOutput"></output>
+</div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

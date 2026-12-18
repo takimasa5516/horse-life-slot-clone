@@ -1,0 +1,17 @@
+{
+    "births": 100000,
+    "prefix": "rank-v226",
+    "policy": "autoChoice",
+    "newcomer": {
+        "starts": 92120,
+        "wins": 26313
+    },
+    "central": {
+        "starts": 66365,
+        "wins": 18473
+    },
+    "local": {
+        "starts": 25755,
+        "wins": 7840
+    }
+}

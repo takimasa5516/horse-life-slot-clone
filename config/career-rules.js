@@ -1,0 +1,12 @@
+export const LEGACY_CAREER_RULES='v232';
+export const YOUTH_CAREER_RULES='v236';
+export const PRIOR_MARKET_RULES='v237';
+export const PREMIUM_MARKET_RULES='v239';
+export const APPEARANCE_RULES='v240';
+export const RACE_PRIORITY_RULES='v242';
+export const DOMESTIC_MARKET_RULES='v245';
+export const CAREER_RULES=DOMESTIC_MARKET_RULES;
+export const CAREER_RULE_VERSIONS=[LEGACY_CAREER_RULES,YOUTH_CAREER_RULES,PRIOR_MARKET_RULES,PREMIUM_MARKET_RULES,APPEARANCE_RULES,RACE_PRIORITY_RULES,CAREER_RULES];
+
+export const rulesAtLeast=(rules,version)=>CAREER_RULE_VERSIONS.indexOf(rules)>=CAREER_RULE_VERSIONS.indexOf(version);
+export const revisedCareer=horse=>rulesAtLeast(horse.careerRules,YOUTH_CAREER_RULES);

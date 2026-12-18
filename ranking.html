@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102016">
+  <title>ランキング｜競走馬人生スロット</title>
+  <link rel="stylesheet" href="./ranking.css">
+  <script type="module" src="./ranking/page.js"></script>
+<meta name="online-ranking" content="enabled">
+</head>
+<body>
+  <header class="site-head"><a href="./">♞ 競走馬人生スロット</a><a href="./">育成へ戻る</a></header>
+  <main class="rank-wrap">
+    <h1>ランキング</h1>
+    <p id="rankStart" class="quiet">集計期間は日本時間</p>
+    <nav class="rank-tabs" aria-label="ランキングの種類">
+      <button type="button" data-view="summary" aria-pressed="true">全体統計</button>
+      <button type="button" data-view="sires" aria-pressed="false">種牡馬リーディング</button>
+      <button type="button" data-view="leaders" aria-pressed="false">歴代名馬</button>
+      <button type="button" data-view="personal" aria-pressed="false">個人集計</button>
+    </nav>
+    <div class="rank-filters">
+      <label>期間<select id="period"><option value="today">今日</option><option value="week">直近7日間</option>
+        <option value="month">直近30日間</option><option value="all" selected>歴代通算</option></select></label>
+      <label id="sireFilter" hidden>並べ替え<select id="sireSort">
+        <option value="prize">総獲得賞金</option><option value="births">生産頭数</option><option value="retired">引退頭数</option>
+        <option value="popularity">選択率</option><option value="winRate">勝ち上がり率</option>
+        <option value="graded">重賞馬頭数</option><option value="gradeRate">重賞馬率</option>
+        <option value="major">GⅠ級馬頭数</option><option value="majorRate">GⅠ級馬率</option>
+        <option value="average">平均獲得賞金</option><option value="aei">AEI</option>
+        <option value="name">種牡馬名</option><option value="representative">代表産駒の賞金</option>
+      </select></label>
+      <label id="horseFilter" hidden>順位の基準<select id="metric">
+        <option value="prize">獲得賞金</option><option value="major">GⅠ級勝利数</option><option value="wins">通算勝利数</option>
+      </select></label>
+      <label id="ownFilter" class="check" hidden><input type="checkbox" id="own">自分の馬</label>
+    </div>
+    <p role="status" class="quiet" id="rankStatus"></p>
+    <section id="rankContent" aria-label="集計結果"></section>
+    <nav id="rankPagination" class="pages" aria-label="結果のページ" hidden>
+      <button type="button" id="previousPage">前へ</button><span id="pageNumber"></span><button type="button" id="nextPage">次へ</button>
+    </nav>
+    <details class="rank-note"><summary>集計・公開について</summary>
+      <p>集計を開始してから生産し、サーバーで照合できた馬を集計します。過去の馬や、血統の照合に必要な記録がない馬は対象外です。生産・引退日時は発券から受信までの範囲で記録し、送信が遅れた場合は最大7日前まで反映します。回転数は受信日時で集計します。</p>
+      <p>プレイヤー数はブラウザごとの匿名識別子の概算です。公開名は任意で、馬名・血統・戦績は公開されます。同額・同勝数は登録ID順です。GⅠ級にはJpnⅠと収録海外GⅠを含みます。</p>
+    </details>
+  </main>
+  <dialog id="horseDetail" aria-labelledby="horseDetailTitle">
+    <header><h2 id="horseDetailTitle">競走馬の詳細</h2><button id="closeHorse" type="button" aria-label="閉じる">×</button></header>
+    <div id="horseDetailBody"></div>
+  </dialog>
+</body>
+</html>
